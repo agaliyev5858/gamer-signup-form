@@ -1,0 +1,431 @@
+:root {
+  --neutral-950: hsl(214, 37%, 4%);
+  --neutral-900: hsl(210, 39%, 7%);
+  --neutral-800: hsl(211, 30%, 13%);
+  --neutral-700: hsl(211, 22%, 24%);
+  --neutral-600: hsl(210, 18%, 42%);
+  --neutral-500: hsl(211, 14%, 50%);
+  --neutral-400: hsl(211, 13%, 55%);
+  --neutral-300: hsl(211, 18%, 68%);
+  --neutral-100: hsl(208, 49%, 92%);
+  --neutral-50: hsl(204, 60%, 97%);
+
+  --lime-500: hsl(77, 90%, 59%);
+  --lime-700: hsl(77, 67%, 39%);
+  --red-400: hsl(4, 100%, 74%);
+  --amber-400: hsl(40, 100%, 65%);
+  --navy-950: hsl(214, 60%, 2%);
+  --lime-alpha-40: hsla(77, 90%, 59%, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--navy-950);
+  color: var(--neutral-100);
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  background-color: var(--neutral-950);
+  border: 1px solid var(--neutral-700);
+}
+
+.brand-column {
+  background-color: var(--neutral-900);
+  padding: 48px 40px;
+  border-right: 1px solid var(--neutral-700);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--lime-500);
+  margin-bottom: 32px;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lime-500);
+  margin-bottom: 12px;
+}
+
+.brand-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--neutral-50);
+}
+
+.operator-card {
+  background-color: var(--neutral-950);
+  border: 1px solid var(--neutral-700);
+  padding: 24px;
+}
+
+.operator-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--neutral-400);
+  margin-bottom: 8px;
+}
+
+.ready-count {
+  color: var(--lime-500);
+}
+
+.callsign-display {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--neutral-50);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--neutral-800);
+  word-break: break-all;
+}
+
+.status-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--neutral-300);
+}
+
+.status-badge {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--neutral-500);
+}
+
+.status-badge.ok {
+  color: var(--lime-500);
+}
+
+.status-badge.error {
+  color: var(--red-400);
+}
+
+.form-column {
+  padding: 48px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 32px;
+}
+
+.form-header h2,
+#success-view h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--neutral-50);
+}
+
+.req-note {
+  font-size: 12px;
+  color: var(--neutral-400);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--neutral-300);
+  margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+  width: 100%;
+  background-color: var(--neutral-900);
+  border: 1px solid var(--neutral-700);
+  color: var(--neutral-50);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input::placeholder {
+  color: var(--neutral-600);
+}
+
+.form-group input:focus {
+  border-color: var(--lime-500);
+}
+
+.form-group input.input-error {
+  border-color: var(--red-400);
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 72px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--neutral-400);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.toggle-pass:hover {
+  color: var(--lime-500);
+}
+
+.strength-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  gap: 12px;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+
+.bar {
+  height: 4px;
+  flex: 1;
+  background-color: var(--neutral-800);
+  transition: background-color 0.2s;
+}
+
+.bar.weak {
+  background-color: var(--red-400);
+}
+
+.bar.fair {
+  background-color: var(--amber-400);
+}
+
+.bar.good,
+.bar.strong {
+  background-color: var(--lime-500);
+}
+
+.strength-text {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neutral-400);
+  min-width: 55px;
+  text-align: right;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--neutral-400);
+  margin-top: 6px;
+}
+
+.error-msg {
+  font-size: 12px;
+  color: var(--red-400);
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+.checkbox-group {
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  color: var(--neutral-300);
+}
+
+.checkbox-label input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--neutral-600);
+  background-color: var(--neutral-900);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+  background-color: var(--lime-500);
+  border-color: var(--lime-500);
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  color: var(--navy-950);
+  font-weight: 700;
+  font-size: 14px;
+  left: 3px;
+  top: -2px;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: var(--lime-500);
+  color: var(--navy-950);
+  border: none;
+  padding: 16px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+  background-color: var(--lime-700);
+  box-shadow: 0 0 20px var(--lime-alpha-40);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 14px;
+  color: var(--neutral-400);
+  margin-top: 24px;
+}
+
+.login-link a {
+  color: var(--lime-500);
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#success-view h2 {
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: var(--lime-500);
+}
+
+.success-desc {
+  color: var(--neutral-300);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.attribution {
+  margin-top: 24px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--neutral-500);
+}
+
+.attribution a {
+  color: var(--lime-500);
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-column {
+    border-right: none;
+    border-bottom: 1px solid var(--neutral-700);
+    padding: 32px 24px;
+  }
+
+  .brand-header h1 {
+    font-size: 28px;
+  }
+
+  .form-column {
+    padding: 32px 24px;
+  }
+}

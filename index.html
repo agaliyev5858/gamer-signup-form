@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Gamer sign-up form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <section class="brand-column">
+      <div class="brand-header">
+        <div class="logo">NEONCORE</div>
+        <p class="subtitle">// Join the nexus</p>
+        <h1>Initialize your NEONCORE identity</h1>
+      </div>
+
+      <div class="operator-card">
+        <div class="operator-top">
+          <span class="label">Operator ID</span>
+          <span class="ready-count" id="ready-count">[0]/5 ready</span>
+        </div>
+        <div class="callsign-display" id="callsign-display">Unassigned</div>
+
+        <ul class="status-list">
+          <li>
+            <span>Callsign</span>
+            <span class="status-badge" id="status-callsign">Pending</span>
+          </li>
+          <li>
+            <span>Email</span>
+            <span class="status-badge" id="status-email">Pending</span>
+          </li>
+          <li>
+            <span>Password</span>
+            <span class="status-badge" id="status-password">Pending</span>
+          </li>
+          <li>
+            <span>Confirm</span>
+            <span class="status-badge" id="status-confirm">Pending</span>
+          </li>
+          <li>
+            <span>Terms</span>
+            <span class="status-badge" id="status-terms">Required</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="form-column">
+      <div id="form-view">
+        <div class="form-header">
+          <h2>New operator</h2>
+          <span class="req-note">All fields required</span>
+        </div>
+
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="callsign">&gt; Callsign</label>
+            <input type="text" id="callsign" placeholder="e.g. Vortex_07" autocomplete="off">
+            <small class="hint" id="hint-callsign">3–20 characters: letters, numbers, _ or -</small>
+            <small class="error-msg" id="error-callsign"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">&gt; Email</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="off">
+            <small class="error-msg" id="error-email"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">&gt; Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="At least 8 characters">
+              <button type="button" class="toggle-pass" data-target="password">Show</button>
+            </div>
+            <div class="strength-bar-container">
+              <div class="strength-bars">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+              </div>
+              <span class="strength-text" id="strength-text"></span>
+            </div>
+            <small class="error-msg" id="error-password"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">&gt; Confirm password</label>
+            <div class="password-wrapper">
+              <input type="password" id="confirm-password" placeholder="Confirm your password">
+              <button type="button" class="toggle-pass" data-target="confirm-password">Show</button>
+            </div>
+            <small class="error-msg" id="error-confirm"></small>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms">
+              <span>I accept the Terms and Privacy Policy.</span>
+            </label>
+            <small class="error-msg" id="error-terms"></small>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-btn">Initialize account</button>
+        </form>
+
+        <p class="login-link">Already an operator? <a href="#">Log in</a></p>
+      </div>
+
+      <div id="success-view" class="hidden">
+        <p class="subtitle">// Handshake complete</p>
+        <h2>Operator <span id="final-callsign" class="highlight"></span> provisioned.</h2>
+        <p class="success-desc">Your account is ready.</p>
+        <button type="button" class="submit-btn" id="reset-btn">Continue to log in</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+    Coded by <a href="#">Aysu Ağalıyeva</a>.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
